@@ -1,6 +1,6 @@
 import './style.css';
 import { configured } from './api';
-import { crowns, star } from './art';
+import { kings, star } from './art';
 import { copy } from './copy';
 import { h, svg } from './dom';
 import { renderAdmin } from './screens/admin';
@@ -12,7 +12,7 @@ const app = document.getElementById('app')!;
 function route(): void {
   // A fresh container per navigation, so late responses cannot touch the new screen.
   const screen = h('div', { class: 'screen' });
-  app.replaceChildren(svg(star), screen, svg(crowns));
+  app.replaceChildren(svg(star), screen, svg(kings));
   window.scrollTo(0, 0);
 
   if (!configured) {

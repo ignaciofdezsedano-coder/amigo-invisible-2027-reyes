@@ -38,12 +38,11 @@ h1, h2, .recipient {
 h1 { color: var(--gold); font-size: 2rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.6rem; margin: 0; }
 
-.star, .crowns { display: block; margin: 0 auto; fill: var(--gold); }
+.star { display: block; margin: 0 auto; fill: var(--gold); }
 .star { width: 10rem; }
 .star-tail { opacity: 0.45; }
 .star-body { filter: drop-shadow(0 0 6px #f5c451aa); }
-.crowns { width: 9rem; margin-top: 2rem; }
-.crown { fill: var(--gold); }
+.kings { display: block; width: min(19rem, 100%); margin: 2rem auto 0; }
 
 .kicker { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1rem; color: var(--gold); }
 
