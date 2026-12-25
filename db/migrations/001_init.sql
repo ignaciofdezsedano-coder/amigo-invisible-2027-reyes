@@ -5,7 +5,6 @@ create extension if not exists pgcrypto with schema extensions;
 
 -- Nothing is executable or readable by the API roles unless granted below.
 alter default privileges revoke execute on functions from public;
-alter default privileges in schema public revoke execute on functions from anon, authenticated;
 
 create table public.games (
   id          uuid primary key default gen_random_uuid(),
@@ -37,8 +36,6 @@ create table public.settings (
 alter table public.games    enable row level security;
 alter table public.players  enable row level security;
 alter table public.settings enable row level security;
-
-revoke all on table public.games, public.players, public.settings from anon, authenticated;
 
 create function public.create_game(p_code text, p_title text, p_names text[])
 returns text
@@ -178,18 +175,11 @@ as $$
   select r.name from drawn d join public.players r on r.id = d.recipient_id;
 $$;
 
+-- Only the roles granted in the next migration may call these.
 revoke execute on function
   public.create_game(text, text, text[]),
   public.admin_status(text),
   public.delete_game(text),
   public.get_player(text),
   public.reveal(text)
-from public, anon, authenticated;
-
-grant execute on function
-  public.create_game(text, text, text[]),
-  public.admin_status(text),
-  public.delete_game(text),
-  public.get_player(text),
-  public.reveal(text)
-to anon;
+from public;

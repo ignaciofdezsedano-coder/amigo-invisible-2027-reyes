@@ -105,9 +105,9 @@ begin
     assert (select count(*) from public.games) = v_n, 'rejected input left a game behind';
   end loop;
 
-  -- The anon role can call the five functions but cannot touch the tables.
-  set local role anon;
-  v_admin := public.create_game('test-only-code', 'Anon', array['A','B','C']);
+  -- The anonymous role can call the five functions but cannot touch the tables.
+  set local role anonymous;
+  v_admin := public.create_game('test-only-code', 'Anonymous', array['A','B','C']);
   v_token := public.admin_status(v_admin) -> 'players' -> 0 ->> 'token';
   perform public.get_player(v_token);
   perform public.reveal(v_token);
@@ -121,7 +121,7 @@ begin
   ] loop
     begin
       execute v_name;
-      raise exception 'anon was allowed to run: %', v_name;
+      raise exception 'anonymous was allowed to run: %', v_name;
     exception when insufficient_privilege then
       null;
     end;
