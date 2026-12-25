@@ -38,8 +38,9 @@ export const copy = {
     copied: '¡Copiado!',
     copyManually: 'Copia este enlace:',
     whatsapp: 'Enviar por WhatsApp',
-    shareMessage: (name: string, title: string, link: string) =>
-      `Hola, ${name}. Este es tu enlace secreto para «${title}». No lo reenvíes a nadie:\n${link}`,
+    shareMessage: (name: string, link: string) =>
+      `Hola ${name}, este es tu enlace para el amigo invisible. No lo compartas y guárdalo si quieres recordar quién te ha tocado una vez "saques el papelito".
+${link}`,
     opened: (date: string) => `Abierto el ${date}`,
     notOpened: 'Sin abrir',
     refresh: 'Actualizar',

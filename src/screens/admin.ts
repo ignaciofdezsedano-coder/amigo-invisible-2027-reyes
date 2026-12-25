@@ -25,17 +25,19 @@ export async function renderAdmin(root: HTMLElement, token: string): Promise<voi
 
   const rows = players.map((player) => {
     const link = `${location.origin}${import.meta.env.BASE_URL}#t=${player.token}`;
+    const message = t.shareMessage(player.name, link);
     const copyButton = h('button', { type: 'button', class: 'button secondary' }, t.copyLink);
     copyButton.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(link);
+        await navigator.clipboard.writeText(message);
         copyButton.textContent = t.copied;
         setTimeout(() => (copyButton.textContent = t.copyLink), 2000);
       } catch {
-        window.prompt(t.copyManually, link);
+        // A prompt field drops line breaks, which would glue the link to the text.
+        window.prompt(t.copyManually, message.replace('\n', ' '));
       }
     });
-    const share = `https://wa.me/?text=${encodeURIComponent(t.shareMessage(player.name, title, link))}`;
+    const share = `https://wa.me/?text=${encodeURIComponent(message)}`;
     return h(
       'li',
       { class: 'card player-row' },
